@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CROSS SPORT</title>
+    <style>
+        /* Обнуляем настройки */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000; color: #fff; font-family: sans-serif; }
+
+        /* Шапка */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; border-bottom: 1px solid #333;
+        }
+        .logo { font-size: 24px; font-weight: bold; text-transform: uppercase; }
+        .logo span { color: #f00; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .cart { background: #333; padding: 5px 10px; border-radius: 4px; }
+
+        /* Главный баннер */
+        .hero {
+            padding: 100px 5%; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+        }
+        .hero h1 {
+            font-size: 50px; line-height: 1; font-weight: 900;
+            text-transform: uppercase; margin-bottom: 20px;
+        }
+        .hero h1 span { color: #f00; }
+        .btn-red {
+            background: #f00; color: #fff; padding: 15px 30px;
+            border: none; cursor: pointer; font-weight: bold; text-transform: uppercase;
+        }
+
+        /* Каталог */
+        .catalog { padding: 50px 5%; text-align: center; }
+        .catalog h2 { margin-bottom: 30px; text-transform: uppercase; }
+        .product-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+        /* Карточка товара */
+        .card {
+            background: #111; border: 1px solid #333; padding: 20px;
+            width: 280px; border-radius: 10px;
+        }
+        .card img {
+            width: 100%; height: 200px; object-fit: contain; /* Чтобы картинка не искажалась */
+            background: #fff; border-radius: 5px; margin-bottom: 15px;
+        }
+        .price { color: #f00; font-size: 22px; font-weight: bold; margin: 10px 0; }
+        .btn-buy {
+            width: 100%; background: none; border: 1px solid #f00;
+            color: #fff; padding: 10px; cursor: pointer;
+        }
+
+        /* Техподдержка */
+        footer { padding: 50px 5%; background: #111; border-top: 2px solid #f00; margin-top: 50px; }
+        .support { max-width: 400px; margin: 0 auto; text-align: center; }
+        .support input, .support textarea {
+            width: 100%; padding: 10px; margin-bottom: 10px;
+            background: #222; border: 1px solid #444; color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CROSS <span>SPORT</span></div>
+        <nav>
+            <a href="#catalog">КАТАЛОГ</a>
+            <a href="#support">ПОДДЕРЖКА</a>
+        </nav>
+        <div class="cart">🛒 КОРЗИНА (<span id="count">0</span>)</div>
+    </header>
+
+    <section class="hero">
+        <h1>ВСЕ ДЛЯ ВАШЕГО<br>ФИТНЕС-КЛУБА В<br><span>ОДНОМ МЕСТЕ</span></h1>
+        <button class="btn-red">СМОТРЕТЬ ВСЕ</button>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <h2>КАТАЛОГ ОБОРУДОВАНИЯ</h2>
+        <div class="product-grid">
+            <div class="card">
+                <img src="images/kettlebell.png">
+                <h3>Чугунная гиря 16 кг</h3>
+                <p class="price">3 500 грн</p>
+                <button class="btn-buy" onclick="add()">ДОБАВИТЬ</button>
+            </div>
+            <div class="card">
+                <img src="images/bench.png">
+                <h3>Скамья для жима</h3>
+                <p class="price">12 900 грн</p>
+                <button class="btn-buy" onclick="add()">ДОБАВИТЬ</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="support">
+        <div class="support">
+            <h2 style="color:#f00; margin-bottom:15px;">ТЕХПОДДЕРЖКА</h2>
+            <input type="text" placeholder="Имя">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Ваш вопрос"></textarea>
+            <button class="btn-red" style="width:100%">ОТПРАВИТЬ</button>
+        </div>
+    </footer>
+
+Костя, [12.01.2026 18:00]
+<script>
+        let n = 0;
+        function add() {
+            n++;
+            document.getElementById('count').innerText = n;
+            alert('Добавлено в корзину!');
+        }
+    </script>
+
+</body>
+</html>
